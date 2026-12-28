@@ -1,0 +1,16 @@
+name: Rename to index
+on:
+  workflow_dispatch:
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "ruffy-web-studio"
+          git config user.email "ruffy18121618@gmail.com"
+          git mv ruffy-web-studio.html index.html
+          git commit -m "Rename ruffy-web-studio.html to index.html"
+          git push
