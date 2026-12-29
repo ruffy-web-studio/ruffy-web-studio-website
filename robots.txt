@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ruffy-web-studio.github.io/ruffy-web-studio-website/sitemap.xml

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ruffy-web-studio.github.io/ruffy-web-studio-website/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ruffy-web-studio.github.io/demo-restaurant/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruffy-web-studio.github.io/demo-shop/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruffy-web-studio.github.io/demo-clinic/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruffy-web-studio.github.io/demo-salon/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruffy-web-studio.github.io/demo-school/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
