@@ -22,7 +22,9 @@
 
    Bot ka naam Sehar hai — English mein shuru karti hai, phir
    visitor ki language (English / Roman Urdu / Urdu) mein jawab
-   deti hai. Sirf text chat hai.
+   deti hai. Sirf text chat hai. Band chat ka button Sehar ki
+   tasveer hai (circle mein, halki floating animation ke saath) —
+   visitor tasveer dabaye to chat khul jati hai.
    ============================================================ */
 (function () {
   "use strict";
@@ -35,7 +37,16 @@
     "Assalam-o-Alaikum! 👋 I'm " + BOTNAME + " — so nice to meet you! I help out at " + BUSINESS + ", where we build websites for every kind of business. Demo first, then we deal, so no pressure at all. Ask me anything, I'm happy to chat 😊 Or pick one below:";
 
   var css =
-    "#rwc-fab{position:fixed;right:18px;bottom:18px;z-index:99999;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0284c7);color:#04202e;font-size:27px;box-shadow:0 14px 34px rgba(34,211,238,.45)}" +
+    /* Sehar launcher — photo circle, gentle float + soft pulse ring */
+    "#rwc-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:99999;width:66px;height:66px;border-radius:50%;border:2.5px solid rgba(34,211,238,.85);cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0284c7);color:#04202e;font-size:27px;padding:0;box-sizing:border-box;box-shadow:0 14px 34px rgba(34,211,238,.45);animation:rwc-float 3.4s ease-in-out infinite}" +
+    "#rwc-fab img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;object-position:50% 32%}" +
+    "#rwc-fab::after{content:'';position:absolute;inset:-2.5px;border-radius:50%;border:2px solid rgba(34,211,238,.65);pointer-events:none;animation:rwc-pulse 2.8s ease-out infinite}" +
+    "#rwc-fab:hover{animation-play-state:paused}" +
+    "#rwc-fab:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}" +
+    "#rwc-fab .rwc-ping{position:absolute;top:1px;right:1px;width:16px;height:16px;border-radius:50%;background:#25d366;border:3px solid #071627;box-sizing:border-box;z-index:1}" +
+    "@keyframes rwc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}" +
+    "@keyframes rwc-pulse{0%{transform:scale(1);opacity:.65}70%{transform:scale(1.32);opacity:0}100%{transform:scale(1.32);opacity:0}}" +
+    "@media (prefers-reduced-motion:reduce){#rwc-fab,#rwc-fab::after{animation:none}}" +
     "#rwc-box{position:fixed;right:16px;bottom:16px;z-index:100000;width:min(384px,calc(100vw - 24px));height:min(580px,calc(100dvh - 32px));display:none;flex-direction:column;background:#071627;border:1px solid rgba(125,211,252,.3);border-radius:24px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.6);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#eaf6ff}" +
     "#rwc-box.rwc-open{display:flex}" +
     "#rwc-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:linear-gradient(120deg,#0b2a44,#083344)}" +
@@ -66,8 +77,22 @@
   document.head.appendChild(style);
 
   var fab = document.createElement("button");
-  fab.id = "rwc-fab"; fab.type = "button"; fab.setAttribute("aria-label", "Chat kholo");
-  fab.textContent = "💬";
+  fab.id = "rwc-fab"; fab.type = "button";
+  fab.setAttribute("aria-label", BOTNAME + " se chat karo");
+  fab.title = BOTNAME + " se chat karo";
+  /* Launcher par Sehar ki tasveer (circle mein, halki si floating animation ke saath).
+     Tasveer na mile to purana chat icon fallback hai. */
+  if (AVATAR) {
+    var fabImg = document.createElement("img");
+    fabImg.src = AVATAR; fabImg.alt = "";
+    fabImg.onerror = function () { fabImg.remove(); fab.insertAdjacentText("afterbegin", "💬"); };
+    fab.appendChild(fabImg);
+  } else {
+    fab.textContent = "💬";
+  }
+  var ping = document.createElement("span");
+  ping.className = "rwc-ping";
+  fab.appendChild(ping);
   document.body.appendChild(fab);
 
   var box = document.createElement("div");
